@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casio Calculator</title>
+   <style>
+        body {
+            background: #e0e0e0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        table {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 50px;
+            font-size: 20px;
+            text-align: right;
+            border: none;
+            outline: none;
+            padding-right: 10px;
+            background: #d6d6d6;
+            border-radius: 8px;
+            box-shadow: inset 0px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        input[type="button"] {
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            margin: 5px;
+            background: linear-gradient(#f0f0f0, #bdbdbd);
+            box-shadow: 0px 3px 5px rgba(0,0,0,0.3);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        input[type="button"]:active {
+            box-shadow: inset 0px 2px 5px rgba(0,0,0,0.5);
+            transform: translateY(2px);
+        }
+
+
+        input[value="C"] {
+            background: linear-gradient(#ff6b6b, #d62828);
+            color: white;
+        }
+
+        
+        input[value="="] {
+            background: linear-gradient(#6bff91, #28d645);
+            color: white;
+        }
+
+        
+        .credit {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 14px;
+            color: #333;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th colspan="3"><input type="text" id="a"></th>
+            <th><input type="button" value="C" onclick="clearDisplay()"></th>
+        </tr>
+        <tr>
+            <th><input type="button" value="1" onclick="abc(1)"></th>
+            <th><input type="button" value="2" onclick="abc(2)"></th>
+            <th><input type="button" value="3" onclick="abc(3)"></th>
+            <th><input type="button" value="/" onclick="abc('/')"></th>
+        </tr>
+        <tr>
+            <th><input type="button" value="4" onclick="abc(4)"></th>
+            <th><input type="button" value="5" onclick="abc(5)"></th>
+            <th><input type="button" value="6" onclick="abc(6)"></th>
+            <th><input type="button" value="*" onclick="abc('*')"></th>
+        </tr>
+        <tr>
+            <th><input type="button" value="7" onclick="abc(7)"></th>
+            <th><input type="button" value="8" onclick="abc(8)"></th>
+            <th><input type="button" value="9" onclick="abc(9)"></th>
+            <th><input type="button" value="-" onclick="abc('-')"></th>
+        </tr>
+        <tr>
+            <th><input type="button" value="." onclick="abc('.')"></th>
+            <th><input type="button" value="0" onclick="abc(0)"></th>
+            <th><input type="button" value="=" onclick="solve()"></th>
+            <th><input type="button" value="+" onclick="abc('+')"></th>
+        </tr>
+    </table>
+
+    <div class="credit">Made with Hasnain Hanif</div>
+
+    <script>
+        function abc(val){
+            document.getElementById("a").value += val;
+        }
+        function solve(){
+            let x = document.getElementById('a').value;
+            let y = eval(x);
+            document.getElementById('a').value = y;
+        }
+        function clearDisplay(){
+            document.getElementById('a').value = "";
+        }
+    </script>
+  <a href="To-Do-List.html">To-Do-List</a>
+</body>
+</html>

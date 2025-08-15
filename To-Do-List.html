@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f4f7fc;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 50px;
+    }
+    .container {
+        background: white;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: 350px;
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    input {
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        font-size: 14px;
+    }
+    input:focus {
+        border-color: #4CAF50;
+    }
+    button {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .add-btn {
+        background: #4CAF50;
+        color: white;
+    }
+    .add-btn:hover {
+        background: #43a047;
+    }
+    .edit-btn {
+        background: #ff9800;
+        color: white;
+    }
+    .edit-btn:hover {
+        background: #fb8c00;
+    }
+    .del-btn {
+        background: #f44336;
+        color: white;
+    }
+    .del-btn:hover {
+        background: #e53935;
+    }
+    ol {
+        margin-top: 15px;
+        padding-left: 20px;
+    }
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f9f9f9;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    li span {
+        flex-grow: 1;
+        font-size: 15px;
+    }
+    .btn-group {
+        display: flex;
+        gap: 5px;
+    }
+</style>
+
+</head>
+<body>
+    <input type="text" id="text">
+    <button onclick="add()" class="btn-group">Add</button>
+    <ol id="show">
+
+    </ol>
+
+    <script>
+        let fruits = ["apple","banana","mango","orange","grapes"]
+      let inputvalue = document.getElementById('text')
+      
+
+        let ul = document.getElementById('show')
+
+        function add(){
+            fruits.push(inputvalue.value)
+            inputvalue=""
+            render()
+        }
+        render()
+function render(){
+    ul.innerHTML= ''
+        for(let i = 0; i < fruits.length; i++){
+            ul.innerHTML+= `<li><span>${fruits[i]}</span> <button onclick="edit(${i})">Edit</button><button onclick="del()">Del</button></li>`
+        }
+    }
+        function edit(num){
+            let updatevalue = prompt("Enter a new value")
+            console.log(num)
+            if(updatevalue)
+            fruits.splice(num,1, updatevalue)
+render()
+
+        }
+        function del(num){
+fruits.splice(num,1)
+render()
+        }
+    </script>
+    <a href="index.html">Back</a>
+</body>
+</html>
